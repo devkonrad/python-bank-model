@@ -42,7 +42,11 @@ def serialize_balance(balance: Decimal) -> int | float:
 @app.post("/reset")
 def reset():
     event_service.reset()
-    return Response(status_code=200)
+    return Response(
+        content="OK",
+        status_code=200,
+        media_type="text/plain",
+    )
 
 
 @app.get("/balance")
